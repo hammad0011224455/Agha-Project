@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="card">
+    <h2>Train Job Description Dataset</h2>
+    <p class="card-subtitle">
+        This step preprocesses job descriptions and generates Sentence-BERT embeddings.
+    </p>
+
+    <div class="train-info">
+        <p><strong>Dataset file:</strong> data_job_posts.csv</p>
+        <p><strong>Rows in dataset:</strong> {{ dataset_rows }}</p>
+        <p><strong>Processed embeddings file:</strong> job_posts_processed.pkl</p>
+        <p><strong>Status:</strong>
+            {% if processed_exists %}
+                <span class="status-pill status-ok">Trained</span>
+            {% else %}
+                <span class="status-pill status-warn">Not trained</span>
+            {% endif %}
+        </p>
+    </div>
+
+    <form method="POST">
+        <button type="submit" class="btn-primary">Start Training</button>
+    </form>
+</section>
+
+{% endblock %}

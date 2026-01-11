@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="grid-2">
+    <section class="card">
+        <h2>Quick Match</h2>
+        <p class="card-subtitle">
+            Paste a job description and upload one or more resumes.
+            The system will rank candidates based on semantic fit.
+        </p>
+
+        <form action="{{ url_for('match') }}" method="POST" enctype="multipart/form-data" class="form">
+            <div class="form-group">
+                <label>Job Description</label>
+                <textarea name="job_description" rows="6" placeholder="Paste job description here..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Resumes (PDF/TXT)</label>
+                <input type="file" name="resumes" multiple accept=".pdf,.txt" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Run Matching</button>
+        </form>
+    </section>
+
+    <section class="card highlights">
+        <h2>Dashboard Overview</h2>
+        <ul class="highlight-list">
+            <li><span class="dot dot-blue"></span> SBERT-based semantic matching</li>
+            <li><span class="dot dot-green"></span> Supports multiple resumes at once</li>
+            <li><span class="dot dot-yellow"></span> Dataset training with embeddings</li>
+            <li><span class="dot dot-pink"></span> Designed for fair & explainable AI recruitment</li>
+        </ul>
+    </section>
+</div>
+
+{% endblock %}

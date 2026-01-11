@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Matcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span class="logo-dot"></span>
+            <span>AI Resume Matcher</span>
+        </div>
+
+        {% if session.get('user_email') %}
+        <div class="sidebar-section">
+            <div class="sidebar-label">Dashboard</div>
+            <a href="{{ url_for('index') }}" class="sidebar-link">Home</a>
+            <a href="{{ url_for('train') }}" class="sidebar-link">Train Dataset</a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-label">Account</div>
+            <span class="sidebar-user">{{ session.get('user_email') }}</span>
+            <a href="{{ url_for('logout') }}" class="sidebar-link">Logout</a>
+        </div>
+        {% else %}
+        <div class="sidebar-section">
+            <div class="sidebar-label">Welcome</div>
+            <a href="{{ url_for('login') }}" class="sidebar-link">Login</a>
+            <a href="{{ url_for('register') }}" class="sidebar-link">Register</a>
+        </div>
+        {% endif %}
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="topbar">
+            <h1 class="topbar-title">AI-Powered Resume Screening</h1>
+        </header>
+
+        <main class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-wrapper">
+                {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="footer">
+            <p>AI Resume Matcher &copy; 2025</p>
+        </footer>
+    </div>
+</div>
+</body>
+</html>

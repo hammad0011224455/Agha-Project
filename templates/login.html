@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        {% if mode == "register" %}
+            <h2>Create an account</h2>
+            <p class="auth-subtitle">Sign up to access your AI dashboard.</p>
+            <form method="POST" class="auth-form">
+                <label>Email</label>
+                <input type="email" name="email" required>
+
+                <label>Password</label>
+                <input type="password" name="password" required>
+
+                <label>Confirm Password</label>
+                <input type="password" name="confirm" required>
+
+                <button type="submit" class="btn-primary">Register</button>
+            </form>
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Login here</a>
+            </p>
+        {% else %}
+            <h2>Welcome back</h2>
+            <p class="auth-subtitle">Login to your AI resume matching dashboard.</p>
+            <form method="POST" class="auth-form">
+                <label>Email</label>
+                <input type="email" name="email" required>
+
+                <label>Password</label>
+                <input type="password" name="password" required>
+
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <p class="auth-switch">
+                Don’t have an account?
+                <a href="{{ url_for('register') }}">Create one</a>
+            </p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

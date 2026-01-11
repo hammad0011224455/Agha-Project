@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="card">
+    <h2>Matching Results</h2>
+
+    <div class="job-description-box">
+        <h3>Job Description</h3>
+        <p>{{ job_description }}</p>
+    </div>
+
+    {% if results %}
+    <table class="results-table">
+        <thead>
+        <tr>
+            <th>Rank</th>
+            <th>Resume</th>
+            <th>Similarity Score (%)</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for r in results %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ r.name }}</td>
+            <td>{{ r.percent }}%</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No results to display.</p>
+    {% endif %}
+
+    <a href="{{ url_for('index') }}" class="btn-secondary">Run Another Match</a>
+</section>
+
+{% endblock %}
